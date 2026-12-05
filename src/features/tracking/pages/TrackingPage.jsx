@@ -127,7 +127,7 @@ function TrackingPage() {
       </div>
 
       {/* 2. LAYER: FLOATING CONTROL SHEET (LEFT) */}
-      <aside className={`absolute left-6 top-6 bottom-6 z-10 w-[24rem] transition-all duration-500 transform ${showSidebar ? 'translate-x-0' : '-translate-x-[120%]'}`}>
+      <aside className={`absolute left-3 right-3 top-3 bottom-24 sm:left-6 sm:right-auto sm:top-6 sm:bottom-6 z-10 sm:w-[24rem] transition-all duration-500 transform ${showSidebar ? 'translate-x-0' : '-translate-x-[120%]'}`}>
          <div className="h-full flex flex-col bg-white/80 backdrop-blur-xl rounded-[2.2rem] border border-white shadow-[0_32px_80px_-20px_rgba(15,23,42,0.15)] overflow-hidden">
             {/* Sidebar Header */}
             <div className="p-6 pb-4 border-b border-surface-100/50">
@@ -249,7 +249,7 @@ function TrackingPage() {
 
       {/* 4. LAYER: CONTEXTUAL TIMELINE (BOTTOM RIGHT) */}
       {selectedPackage && (
-        <div className="absolute right-6 bottom-6 z-10 w-[26rem] max-h-[50%] overflow-hidden animate-in fade-in slide-in-from-right-10 duration-500">
+        <div className={`absolute left-3 right-3 bottom-24 sm:left-auto sm:right-6 sm:bottom-6 z-10 sm:w-[26rem] max-h-[50%] overflow-hidden animate-in fade-in slide-in-from-right-10 duration-500 ${showSidebar ? 'max-sm:hidden' : ''}`}>
            <div className="h-full bg-white/90 backdrop-blur-xl rounded-[2.2rem] border border-white shadow-[0_32px_80px_-20px_rgba(15,23,42,0.15)] flex flex-col">
               <div className="p-4 overflow-y-auto no-scrollbar">
                  <TrackingHistory packageId={selectedPackage.id} className="!border-none !bg-transparent !shadow-none !p-0 !backdrop-blur-none" />

@@ -33,7 +33,7 @@ function PackagesPage() {
   const [selectedPackage, setSelectedPackage] = useState(null);
   // La búsqueda NO se guarda entre visitas: una búsqueda olvidada escondía los paquetes nuevos sin avisar. Solo se arrastra lo que Logi pidió.
   const [searchTerm, setSearchTerm] = useState(() => readRequestedSearch('packages'));
-  const [activeTab, setActiveTab] = usePersistentState('paquetes:pestana', 'all'); // 'all' (operativos), 'list' (todos) o 'delivered' (histórico)
+  const [activeTab, setActiveTab] = usePersistentState('paquetes:pestana', isClient ? 'list' : 'all'); // el cliente no gestiona viajes: abre directamente su lista de paquetes; // 'all' (operativos), 'list' (todos) o 'delivered' (histórico)
   const [truncated, setTruncated] = useState(false); // la lista llegó al tope que pide la pantalla: puede haber más antiguos
   const [contextualRoute, setContextualRoute] = useState(null);
   // el asistente sabe qué pestaña ves y, si abriste la ficha de un paquete, cuál es («este paquete»)
@@ -138,28 +138,11 @@ function PackagesPage() {
     });
   };
 
-  const filteredPackages = useMemo(() => {
-    const dayStart = new Date(selectedDate);
-    dayStart.setHours(0, 0, 0, 0);
-    const dayEnd = new Date(selectedDate);
-    dayEnd.setHours(23, 59, 59, 999);
-
-    return packages.filter(p => {
-      // Si tiene ruta, filtramos por la fecha de la ruta
-      if (p.route_id && p.transport_routes) {
-        const depTime = new Date(p.transport_routes.departure_time);
-        return depTime >= dayStart && depTime <= dayEnd;
-      }
-      // Si es carga suelta, filtramos por fecha de creación
-      const createdAt = new Date(p.created_at);
-      return createdAt >= dayStart && createdAt <= dayEnd;
-    });
-  }, [packages, selectedDate]);
-
-  const totalPackages = filteredPackages.length;
-  const delivered = filteredPackages.filter((p) => p.status === 'entregado').length;
-  const transitCount = filteredPackages.filter((p) => p.status === 'en_transito' || p.status === 'asignado').length;
-  const pendingCount = filteredPackages.filter((p) => p.status === 'pendiente').length;
+  // Las cifras de la cabecera son del INVENTARIO completo (no del día elegido en el tablero) y usan las mismas definiciones que el Dashboard
+  const totalPackages = packages.length;
+  const delivered = packages.filter((p) => p.status === 'entregado').length;
+  const transitCount = packages.filter((p) => p.status === 'en_transito').length;
+  const pendingCount = packages.filter((p) => p.status === 'pendiente').length;
 
   const groupedData = useMemo(() => {
     let result = packages;

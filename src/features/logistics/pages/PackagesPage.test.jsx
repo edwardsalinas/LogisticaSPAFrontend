@@ -106,6 +106,13 @@ describe('Paquetes: un paquete recién creado se puede ENCONTRAR', () => {
     expect(search()).toHaveValue('');
   });
 
+  it('las cifras de la cabecera son de TODO el inventario, no del día elegido (antes decía 0 con 3 paquetes)', async () => {
+    renderPage(); await waitLoaded();
+    const hero = screen.getByText('Total').parentElement;
+    expect(hero).toHaveTextContent('3');                    // A, B y C, aunque C tenga un viaje de otro día
+    expect(screen.getByText('Pendientes').parentElement).toHaveTextContent('1');
+  });
+
   it('los estados se ven en español en la lista (no «en_agencia» ni «siniestro» crudos)', async () => {
     api.get.mockImplementation(async (url) => (url.includes('/routes') ? { data: ROUTES } : { data: [{ ...PACKAGES[0], status: 'en_agencia' }, { ...PACKAGES[0], id: 'pS', tracking_code: 'TRK-SSS', status: 'siniestro' }] }));
     renderPage(); await waitLoaded();
