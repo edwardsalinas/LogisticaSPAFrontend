@@ -9,15 +9,15 @@ export default function DashboardHero({ stats }) {
       title="Estado de la operación hoy"
       description="Entregas, flota y alertas en una sola vista, para detectar a tiempo qué requiere atención."
       stats={[
-        { label: 'Carga de hoy', value: orDash(stats?.packagesToday ?? 0) },
-        { label: 'En curso', value: orDash(stats?.activeRoutes ?? 0) },
+        { label: 'Carga de hoy', value: orDash(stats?.packagesToday ?? 0), hint: 'paquetes' },
+        { label: 'En curso', value: orDash(stats?.activeRoutes ?? 0), hint: 'viajes' },
         // sla = entregados / total de paquetes (no mide puntualidad), por eso se llama "Entregados"
         { label: 'Entregados', value: orDash(stats?.sla), suffix: '%', hint: 'del total de paquetes', tone: 'success' },
         { label: 'Flota activa', value: orDash(stats?.totalVehicles ?? 0), hint: 'vehículos' },
         { label: 'Conductores', value: orDash(stats?.totalDrivers ?? 0) },
-        { label: 'Km recorridos', value: orDash(stats?.totalDistance, (v) => `${v.toLocaleString()}k`) },
+        { label: 'Distancia recorrida', value: orDash(stats?.totalDistance, (v) => `${v.toLocaleString('es-BO')} mil km`) },
         // performance = paquetes registrados hoy frente a ayer
-        { label: 'Nuevos', value: orDash(stats?.performance), hint: 'paquetes frente a ayer' },
+        { label: 'Registrados hoy', value: orDash(stats?.performance), hint: 'frente a ayer' },
       ]}
     />
   );

@@ -16,8 +16,8 @@ export default function AnalyticsHero({ totals }) {
       description="Volumen, cumplimiento, demoras y rendimiento del equipo."
       stats={[
         { label: 'Envíos totales', value: dash(totals?.shipments ?? 0) },
-        { label: 'A tiempo', value: dash(totals?.onTimePct, '%'), tone: 'success' },
-        { label: 'Entrega promedio', value: formatDuration(totals?.avgDeliveryHours) },
+        { label: 'A tiempo', value: dash(totals?.onTimePct, '%'), tone: 'success', hint: totals?.onTimePct == null ? 'sin entregas medibles' : 'de las entregas con hora estimada' },
+        { label: 'Entrega promedio', value: formatDuration(totals?.avgDeliveryHours), hint: totals?.avgDeliveryHours == null ? 'sin entregas en el período' : 'desde el registro' },
         { label: 'Siniestros', value: dash(incidents), tone: incidents > 0 ? 'danger' : 'default' },
       ]}
     />
